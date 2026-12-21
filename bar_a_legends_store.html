@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARÇA LEGENDS — Present &amp; Future Store</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blau: '#004D98',
+            grana: '#A50044',
+            gold: '#EDBB00',
+            dark: '#0A0E17',
+            panel: '#111827',
+            panel2: '#1A2234',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 77, 152, 0.35), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(165, 0, 68, 0.32), transparent 42%),
+        #0A0E17;
+      color: #F4F7FB;
+      min-height: 100vh;
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, #4EA8FF, #EDBB00, #FF4D8D);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(237, 187, 0, 0.48);
+      box-shadow: 0 18px 40px -18px rgba(0, 77, 152, 0.55);
+    }
+
+    .drawer {
+      transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-dark overflow-x-hidden">
+
+  <!-- 1. TOP HEADER BAR (Exact Wireframe: Logo Left | Info Center | Info + Bag Right) -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-dark/90 border-b border-gold/25">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Left: Logo (1000061913.jpg + crisp inline SVG fallback) -->
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+        <span id="logoWrap" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-panel border border-gold/30 flex items-center justify-center shrink-0">
+          <img
+            src="1000061913.jpg"
+            alt="FC Barcelona Crest"
+            onerror="handleLogoError(this)"
+            class="w-full h-full object-contain p-0.5"
+          />
+        </span>
+        <div class="leading-none">
+          <div class="text-white font-black tracking-wider text-sm sm:text-lg">
+            BARÇA <span class="text-gold">LEGENDS</span>
+          </div>
+          <div class="text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] text-slate-400 uppercase mt-0.5">
+            Official-Style Store
+          </div>
+        </div>
+      </a>
+
+      <!-- Center: Info / Shop Links ("معلومات") -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#featured" class="hover:text-gold transition-colors">Collection</a>
+        <a href="#more-products" class="hover:text-gold transition-colors">About</a>
+        <a href="#support" class="hover:text-gold transition-colors">Support</a>
+      </div>
+
+      <!-- Right: Currency Switcher + Live Bag Counter -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center bg-panel border border-white/15 rounded-full p-0.5 text-[11px] font-bold">
+          <button type="button" data-currency="USD" class="curr-btn px-2.5 py-1 rounded-full bg-gold text-dark transition-all">USD</button>
+          <button type="button" data-currency="EUR" class="curr-btn px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition-all">EUR</button>
+          <button type="button" data-currency="MAD" class="curr-btn px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition-all">MAD</button>
+        </div>
+
+        <button id="openCartBtn" class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gold hover:bg-yellow-400 text-dark font-extrabold text-xs sm:text-sm px-3.5 py-2 sm:px-4 sm:py-2.5 transition-transform active:scale-95 shadow-lg shadow-gold/15">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="cartCount" class="inline-flex items-center justify-center bg-grana text-white text-[11px] font-black w-5 h-5 rounded-full">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO SECTION (1000061909_2.jpg full-width, NO overlapping text) -->
+    <section class="w-full bg-dark border-b border-gold/20">
+      <div id="heroImageWrap" class="w-full bg-dark overflow-hidden">
+        <img
+          src="1000061909_2.jpg"
+          alt="Lionel Messi and Lamine Yamal wearing Barça jerseys holding the green F50 boot"
+          onerror="handleHeroError(this)"
+          class="w-full h-auto max-h-[680px] object-cover object-top block"
+        />
+      </div>
+
+      <!-- English Slogan Directly Below Hero Image -->
+      <div class="bg-gradient-to-b from-panel via-dark to-dark border-t border-gold/20 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-4xl mx-auto">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-extrabold uppercase tracking-widest mb-4">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            Present &amp; Future Collection
+          </span>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
+            The Present &amp; Future Are Right In Front of You <span class="text-gradient">— Don't Blink.</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
+            Official-style archive kits and signature speed boots from Lionel Messi #10 &amp; Lamine Yamal #19.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ROW 1 — FEATURED 3-COLUMN PRODUCT GRID (Exact Wireframe Match) -->
+    <section id="featured" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8">
+      <div class="flex items-end justify-between gap-4 mb-7 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">Featured Icons</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Top 3 Essentials</h2>
+        </div>
+        <span class="text-xs sm:text-sm font-semibold text-slate-400">Click any item to select size &amp; soleplate</span>
+      </div>
+
+      <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. ROW 2 — REMAINING PRODUCTS 3-COLUMN GRID ("باقي منتجات") -->
+    <section id="more-products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pb-20">
+      <div class="flex items-end justify-between gap-4 mb-7 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">More Drops</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">More Products</h2>
+        </div>
+        <span class="text-xs sm:text-sm font-semibold text-slate-400">Limited Edition Footwear &amp; Kits</span>
+      </div>
+
+      <div id="moreGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER / SUPPORT -->
+  <footer id="support" class="bg-dark border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-white/10">
+      <div>
+        <div class="text-xl font-black tracking-wider text-white">BARÇA <span class="text-gold">LEGENDS</span></div>
+        <p class="text-sm text-slate-400 mt-3 max-w-xs leading-relaxed">
+          Dedicated to FC Barcelona's timeless #10 heritage and the next generation led by Lamine Yamal.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2 text-sm text-slate-400">
+        <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1">Navigation</h4>
+        <a href="#top" class="hover:text-gold transition-colors">Home</a>
+        <a href="#featured" class="hover:text-gold transition-colors">Featured Collection</a>
+        <a href="#more-products" class="hover:text-gold transition-colors">More Products</a>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-2">Support &amp; Shipping</h4>
+        <p class="text-sm text-slate-400">Free express shipping on orders over <span id="footerShipThreshold" class="text-gold font-semibold">US$ 150</span>. 30-day easy exchanges.</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p>&copy; 2026 BARÇA LEGENDS Store.</p>
+      <p>Més que un club — <span class="text-gold font-semibold">Visca el Barça</span></p>
+    </div>
+  </footer>
+
+  <!-- BACKDROP -->
+  <div id="backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+
+  <!-- QUICK-VIEW PRODUCT MODAL -->
+  <div id="productModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
+    <div class="pointer-events-auto w-full max-w-xl rounded-3xl bg-panel border border-gold/30 p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div id="modalBadge" class="text-xs font-extrabold uppercase tracking-widest text-gold"></div>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-white mt-1"></h3>
+        </div>
+        <button id="closeModalBtn" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold text-slate-300 hover:text-gold flex items-center justify-center transition-colors shrink-0">✕</button>
+      </div>
+
+      <div id="modalArt" class="my-5 rounded-2xl bg-gradient-to-br from-blau/25 via-dark to-grana/25 p-6 flex items-center justify-center min-h-[220px]"></div>
+      <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+
+      <!-- Size Selector -->
+      <div class="mt-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-gold mb-2">Select Size</div>
+        <div id="sizeOptions" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Soleplate Selector (Boots only) -->
+      <div id="soleGroup" class="mt-5 hidden">
+        <div class="text-xs font-bold uppercase tracking-wider text-gold mb-2">Select Soleplate</div>
+        <div id="soleOptions" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-[11px] text-slate-400 uppercase font-semibold">Price</div>
+          <strong id="modalPrice" class="text-2xl font-black text-gold"></strong>
+        </div>
+        <button id="modalAddBtn" class="rounded-full bg-gold hover:bg-yellow-400 text-dark font-extrabold text-sm px-7 py-3 transition-transform active:scale-95 shadow-lg shadow-gold/20">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT SHOPPING BAG DRAWER -->
+  <aside id="cartDrawer" aria-label="Shopping Bag" class="drawer fixed top-0 right-0 z-50 h-full w-full max-w-md bg-panel border-l border-gold/25 shadow-2xl p-6 flex flex-col translate-x-full">
+    <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <h3 class="text-xl font-black text-white">Your Bag</h3>
+      <button id="closeCartBtn" class="rounded-full border border-white/15 hover:border-gold hover:text-gold text-slate-300 text-xs font-bold px-3.5 py-1.5 transition-colors">Close</button>
+    </div>
+
+    <!-- Free Shipping Progress Bar -->
+    <div class="py-3.5 border-b border-white/10">
+      <div id="shippingMsg" class="text-xs text-slate-300 mb-2"></div>
+      <div class="w-full h-2 rounded-full bg-dark overflow-hidden border border-white/10">
+        <div id="shippingBar" class="h-full bg-gradient-to-r from-blau via-gold to-grana transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+
+    <div class="pt-4 border-t border-white/10">
+      <div class="flex items-center justify-between text-sm text-slate-400 mb-1">
+        <span>Shipping</span>
+        <span id="cartShippingLabel" class="text-slate-300 font-semibold">Calculated</span>
+      </div>
+      <div class="flex items-center justify-between text-lg font-black text-white mb-4">
+        <span>Subtotal</span>
+        <span id="cartSubtotal" class="text-gold">US$ 0</span>
+      </div>
+      <button id="checkoutBtn" class="w-full rounded-full bg-gradient-to-r from-blau to-grana hover:opacity-95 text-white font-extrabold text-sm py-3.5 transition-transform active:scale-95 shadow-lg">
+        Demo Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 pointer-events-none z-[60] rounded-full bg-gold text-dark font-extrabold text-sm px-5 py-2.5 shadow-2xl transition-all duration-300"></div>
+
+  <script>
+    // Fallbacks if local images are unavailable in preview
+    function handleLogoError(img) {
+      img.parentElement.innerHTML = `
+        <svg width="34" height="38" viewBox="0 0 36 42" aria-hidden="true">
+          <path d="M18 2 L34 8 V22 C34 32 26 38 18 40 C10 38 2 32 2 22 V8 Z" fill="#004D98" stroke="#EDBB00" stroke-width="2.4"/>
+          <path d="M6 10 H18 V21 H6 Z" fill="#FFFFFF"/>
+          <rect x="10.5" y="10" width="3" height="11" fill="#A50044"/>
+          <rect x="6" y="14" width="12" height="3" fill="#A50044"/>
+          <path d="M18 10 H30 V21 H18 Z" fill="#EDBB00"/>
+          <rect x="21" y="10" width="2.2" height="11" fill="#A50044"/>
+          <rect x="25.5" y="10" width="2.2" height="11" fill="#A50044"/>
+          <rect x="5" y="21" width="26" height="3" fill="#EDBB00"/>
+          <rect x="9" y="24" width="4" height="10" fill="#A50044"/>
+          <rect x="16" y="24" width="4" height="13" fill="#A50044"/>
+          <rect x="23" y="24" width="4" height="10" fill="#A50044"/>
+          <circle cx="18" cy="29" r="3.4" fill="#EDBB00" stroke="#0A0E17" stroke-width="1"/>
+        </svg>`;
+    }
+
+    function handleHeroError(img) {
+      img.parentElement.innerHTML = `
+        <div class="w-full min-h-[280px] sm:min-h-[380px] bg-gradient-to-r from-blau/50 via-dark to-grana/50 flex flex-col items-center justify-center text-center px-6 py-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dark/60 border border-gold/40 text-gold text-[11px] font-bold uppercase tracking-widest mb-4">
+            Hero Banner Placeholder
+          </div>
+          <div class="text-3xl sm:text-5xl font-black text-white">
+            MESSI <span class="text-gold">#10</span> &amp; LAMINE YAMAL <span class="text-rose-400">#19</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 max-w-md">
+            Save <code class="text-gold bg-dark/70 px-1.5 py-0.5 rounded">1000061909_2.jpg</code> in the same folder as this HTML file.
+          </p>
+        </div>`;
+    }
+
+    // Inline SVG fallbacks for every product
+    const shirtFallback = (c1, c2, accent, num, name) => `
+      <svg viewBox="0 0 220 230" class="w-44 h-44 drop-shadow-2xl">
+        <defs><clipPath id="sc-${num}-${c1.slice(1)}"><path d="M56 20 L82 14 Q110 34 138 14 L164 20 L206 58 L182 92 L162 74 L162 212 L58 212 L58 74 L38 92 L14 58 Z"/></clipPath></defs>
+        <g clip-path="url(#sc-${num}-${c1.slice(1)})">
+          <rect width="220" height="230" fill="${c1}"/>
+          <rect x="44" width="24" height="230" fill="${c2}"/>
+          <rect x="92" width="36" height="230" fill="${c2}"/>
+          <rect x="152" width="24" height="230" fill="${c2}"/>
+        </g>
+        <path d="M82 14 Q110 38 138 14" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+        <text x="110" y="88" text-anchor="middle" fill="${accent}" font-size="16" font-weight="900" letter-spacing="1.5">${name}</text>
+        <text x="110" y="176" text-anchor="middle" fill="${accent}" font-size="86" font-weight="900" stroke="#0A0E17" stroke-width="2">${num}</text>
+      </svg>`;
+
+    const bootFallback = (upper, accent, stripe, sole, tag) => `
+      <svg viewBox="0 0 280 170" class="w-56 h-36 drop-shadow-2xl">
+        <ellipse cx="140" cy="148" rx="108" ry="9" fill="rgba(0,0,0,0.45)"/>
+        <polygon points="54,128 63,128 60,144 52,144" fill="${sole}"/>
+        <polygon points="82,130 91,130 88,146 80,146" fill="${sole}"/>
+        <polygon points="164,128 173,128 170,144 162,144" fill="${sole}"/>
+        <polygon points="198,126 207,126 204,142 196,142" fill="${sole}"/>
+        <polygon points="228,120 237,120 234,136 226,136" fill="${sole}"/>
+        <path d="M34 82 C36 52 58 40 74 45 C82 48 92 68 120 76 C158 88 218 86 248 102 C258 108 258 122 242 128 C192 136 106 136 44 128 C32 126 32 100 34 82 Z" fill="${upper}" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+        <path d="M36 96 C70 90 124 112 194 100 C220 96 244 102 252 114 L242 128 C184 134 96 134 42 126 Z" fill="${accent}"/>
+        <polygon points="128,80 142,83 122,124 108,122" fill="${stripe}"/>
+        <polygon points="149,83 163,86 144,126 130,124" fill="${stripe}"/>
+        <polygon points="170,86 182,88 164,126 152,126" fill="${stripe}"/>
+        <path d="M74 45 C86 60 104 72 130 78" fill="none" stroke="${stripe}" stroke-width="4" stroke-linecap="round"/>
+        <text x="54" y="118" fill="#0A0E17" font-size="13" font-weight="900" letter-spacing="1">${tag}</text>
+      </svg>`;
+
+    const products = [
+      // Row 1 — Featured 3-Column Product Grid
+      {
+        id: 'messi-10-home',
+        row: 1,
+        title: 'Messi #10 Home Shirt',
+        badge: 'Iconic #10',
+        category: 'shirt',
+        priceUsd: 100,
+        img: '1000061910.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        desc: 'Classic Blaugrana FC Barcelona home shirt featuring golden MESSI #10 printing.',
+        fallback: shirtFallback('#004D98', '#A50044', '#EDBB00', '10', 'MESSI')
+      },
+      {
+        id: 'yamal-10-special',
+        row: 1,
+        title: 'Lamine Yamal #10 Special Shirt',
+        badge: 'Special Edition',
+        category: 'shirt',
+        priceUsd: 100,
+        img: '1000061912.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        desc: 'Special edition Blaugrana FC Barcelona shirt celebrating Lamine Yamal with #10 back print.',
+        fallback: shirtFallback('#A50044', '#004D98', '#EDBB00', '10', 'YAMAL')
+      },
+      {
+        id: 'adidas-f50-speed',
+        row: 1,
+        title: 'adidas F50 Speed Boots',
+        badge: 'Speed Boot',
+        category: 'boots',
+        priceUsd: 100,
+        img: '1000061907.jpg',
+        sizes: ['EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+        soleplates: ['FG', 'AG', 'TF'],
+        desc: 'Green & black adidas F50 speed football boots engineered for explosive acceleration.',
+        fallback: bootFallback('#6EE7B7', '#34D399', '#0F172A', '#EDBB00', 'F50')
+      },
+      // Row 2 — Remaining Products 3-Column Grid
+      {
+        id: 'adidas-predator-elite',
+        row: 2,
+        title: 'adidas Predator Elite Fold-Over',
+        badge: 'Predator Elite',
+        category: 'boots',
+        priceUsd: 120,
+        img: '1000061914.jpg',
+        sizes: ['EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+        soleplates: ['FG', 'AG', 'TF'],
+        desc: 'White, black, and red fold-over tongue Predator Elite built for lethal striking precision.',
+        fallback: bootFallback('#F8FAFC', '#EF4444', '#0F172A', '#EF4444', 'PRED')
+      },
+      {
+        id: 'nike-mercurial-vapor',
+        row: 2,
+        title: 'Nike Mercurial Vapor Pro',
+        badge: 'Vapor Pro',
+        category: 'boots',
+        priceUsd: 115,
+        img: '1000061915.jpg',
+        sizes: ['EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+        soleplates: ['FG', 'AG', 'TF'],
+        desc: 'Blue, white, and pink Nike football boots designed for blistering top-end speed.',
+        fallback: bootFallback('#1E3A8A', '#EC4899', '#F8FAFC', '#38BDF8', 'AIR')
+      },
+      {
+        id: 'barca-collector-archive',
+        row: 2,
+        title: 'Barça Collector Archive Edition',
+        badge: 'Collector Kit',
+        category: 'shirt',
+        priceUsd: 110,
+        img: null,
+        sizes: ['S', 'M', 'L', 'XL'],
+        desc: 'Limited Blaugrana Gold Edition collector kit honoring generations of Camp Nou glory.',
+        fallback: shirtFallback('#111827', '#004D98', '#EDBB00', '10', 'BARÇA')
+      }
+    ];
+
+    // Live currency switcher defaulting to USD ("US$ 100")
+    const currencies = {
+      USD: { label: 'US$ ', rate: 1 },
+      EUR: { label: '€', rate: 0.92 },
+      MAD: { label: '', suffix: ' DH', rate: 10.0 }
+    };
+    const FREE_SHIPPING_USD = 150;
+    let activeCurrency = 'USD';
+    let cart = [];
+    let selectedProduct = null;
+    let selectedSize = null;
+    let selectedSole = 'FG';
+    let toastTimer = null;
+
+    function formatPrice(usd) {
+      const c = currencies[activeCurrency];
+      const val = Math.round(usd * c.rate);
+      return c.suffix ? `${val.toLocaleString()}${c.suffix}` : `${c.label}${val.toLocaleString()}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      clearTimeout(toastTimer);
+      toast.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    function handleProductImgError(img, id) {
+      const p = products.find(x => x.id === id);
+      if (p) {
+        const badgeHtml = img.parentElement.querySelector('.badge-slot')?.outerHTML || '';
+        img.parentElement.innerHTML = badgeHtml + p.fallback;
+      }
+    }
+
+    function renderArt(p, isModal = false) {
+      if (!p.img) return p.fallback;
+      const cls = isModal ? 'max-h-56 w-auto object-contain rounded-xl' : 'max-h-52 w-full object-contain rounded-xl';
+      return `<img src="${p.img}" alt="${p.title}" onerror="handleProductImgError(this, '${p.id}')" class="${cls} drop-shadow-2xl" />`;
+    }
+
+    function cardHTML(p) {
+      return `
+        <article onclick="openModal('${p.id}')" class="card-hover cursor-pointer bg-panel border border-white/10 rounded-2xl overflow-hidden flex flex-col transition-all duration-200">
+          <div class="relative bg-gradient-to-br from-blau/20 via-dark to-grana/20 p-5 flex items-center justify-center min-h-[250px]">
+            <span class="badge-slot absolute top-3.5 left-3.5 rounded-full bg-dark/85 border border-gold/35 text-gold text-[11px] font-bold px-2.5 py-1">
+              ${p.badge}
+            </span>
+            ${renderArt(p, false)}
+          </div>
+          <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-white leading-snug">${p.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1.5 line-clamp-2">${p.desc}</p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-dark border border-gold/35 text-gold font-black text-base">
+                ${formatPrice(p.priceUsd)}
+              </span>
+              <span class="rounded-full bg-gold hover:bg-yellow-400 text-dark text-xs font-extrabold px-4 py-2 transition-colors">
+                Quick View
+              </span>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderGrids() {
+      document.getElementById('featuredGrid').innerHTML = products.filter(p => p.row === 1).map(cardHTML).join('');
+      document.getElementById('moreGrid').innerHTML = products.filter(p => p.row === 2).map(cardHTML).join('');
+    }
+
+    function updateCurrencyUI() {
+      document.querySelectorAll('.curr-btn').forEach(btn => {
+        btn.className = btn.dataset.currency === activeCurrency
+          ? 'curr-btn px-2.5 py-1 rounded-full bg-gold text-dark transition-all'
+          : 'curr-btn px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition-all';
+      });
+      document.getElementById('footerShipThreshold').textContent = formatPrice(FREE_SHIPPING_USD);
+      renderGrids();
+      renderCart();
+      if (selectedProduct && !document.getElementById('productModal').classList.contains('hidden')) {
+        document.getElementById('modalPrice').textContent = formatPrice(selectedProduct.priceUsd);
+      }
+    }
+
+    function openModal(id) {
+      selectedProduct = products.find(p => p.id === id);
+      selectedSize = selectedProduct.sizes[1] || selectedProduct.sizes[0];
+      selectedSole = selectedProduct.soleplates ? selectedProduct.soleplates[0] : null;
+
+      document.getElementById('modalBadge').textContent = selectedProduct.badge;
+      document.getElementById('modalTitle').textContent = selectedProduct.title;
+      document.getElementById('modalArt').innerHTML = `<span class="badge-slot hidden"></span>` + renderArt(selectedProduct, true);
+      document.getElementById('modalDesc').textContent = selectedProduct.desc;
+      document.getElementById('modalPrice').textContent = formatPrice(selectedProduct.priceUsd);
+
+      const sizeOpts = document.getElementById('sizeOptions');
+      sizeOpts.innerHTML = selectedProduct.sizes.map(s => `
+        <button type="button" data-size="${s}" class="rounded-xl px-3.5 py-2 text-xs font-bold border transition-colors ${
+          s === selectedSize ? 'border-gold bg-gold/20 text-gold' : 'border-white/15 bg-panel2 text-slate-300'
+        }">${s}</button>
+      `).join('');
+      sizeOpts.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          sizeOpts.querySelectorAll('button').forEach(b => b.className = 'rounded-xl px-3.5 py-2 text-xs font-bold border transition-colors border-white/15 bg-panel2 text-slate-300');
+          btn.className = 'rounded-xl px-3.5 py-2 text-xs font-bold border transition-colors border-gold bg-gold/20 text-gold';
+          selectedSize = btn.dataset.size;
+        };
+      });
+
+      const soleGroup = document.getElementById('soleGroup');
+      const soleOpts = document.getElementById('soleOptions');
+      if (selectedProduct.category === 'boots') {
+        soleGroup.classList.remove('hidden');
+        soleOpts.innerHTML = selectedProduct.soleplates.map((sp, i) => `
+          <button type="button" data-sole="${sp}" class="rounded-xl px-4 py-2 text-xs font-bold border transition-colors ${
+            i === 0 ? 'border-gold bg-gold/20 text-gold' : 'border-white/15 bg-panel2 text-slate-300'
+          }">${sp}</button>
+        `).join('');
+        soleOpts.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => {
+            soleOpts.querySelectorAll('button').forEach(b => b.className = 'rounded-xl px-4 py-2 text-xs font-bold border transition-colors border-white/15 bg-panel2 text-slate-300');
+            btn.className = 'rounded-xl px-4 py-2 text-xs font-bold border transition-colors border-gold bg-gold/20 text-gold';
+            selectedSole = btn.dataset.sole;
+          };
+        });
+      } else {
+        soleGroup.classList.add('hidden');
+      }
+
+      document.getElementById('backdrop').classList.remove('hidden');
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function addToCart(p, size, sole) {
+      const variant = sole ? `${size} • ${sole}` : size;
+      const existing = cart.find(i => i.id === p.id && i.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, title: p.title, priceUsd: p.priceUsd, variant, qty: 1 });
+      renderCart();
+      showToast(`Added ${p.title} to bag`);
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById('cartItems');
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotalUsd = cart.reduce((s, i) => s + i.priceUsd * i.qty, 0);
+
+      document.getElementById('cartCount').textContent = totalQty;
+      document.getElementById('cartSubtotal').textContent = formatPrice(subtotalUsd);
+
+      const pct = Math.min(100, Math.round((subtotalUsd / FREE_SHIPPING_USD) * 100));
+      document.getElementById('shippingBar').style.width = `${pct}%`;
+      const remaining = Math.max(0, FREE_SHIPPING_USD - subtotalUsd);
+      const shipMsg = document.getElementById('shippingMsg');
+      const shipLbl = document.getElementById('cartShippingLabel');
+      if (remaining === 0 && subtotalUsd > 0) {
+        shipMsg.innerHTML = `<span class="text-emerald-400 font-bold">Unlocked!</span> Free express shipping applied.`;
+        shipLbl.textContent = 'FREE';
+        shipLbl.className = 'text-emerald-400 font-bold';
+      } else {
+        shipMsg.innerHTML = `Add <strong class="text-gold">${formatPrice(remaining)}</strong> more for free express shipping.`;
+        shipLbl.textContent = formatPrice(12);
+        shipLbl.className = 'text-slate-300 font-semibold';
+      }
+
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-12">Your bag is empty.</p>`;
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="rounded-2xl bg-panel2 border border-white/10 p-3.5 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-white leading-snug">${item.title}</div>
+            <div class="text-[11px] text-slate-400 mt-1">${item.variant}</div>
+            <div class="text-sm font-black text-gold mt-1.5">${formatPrice(item.priceUsd * item.qty)}</div>
+          </div>
+          <div class="flex flex-col items-end gap-2 shrink-0">
+            <button onclick="removeItem(${idx})" class="text-[11px] text-slate-500 hover:text-rose-400 transition-colors">Remove</button>
+            <div class="inline-flex items-center gap-1.5 bg-dark rounded-lg border border-white/10 p-0.5">
+              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded hover:bg-white/10 text-white font-bold">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded hover:bg-white/10 text-white font-bold">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      document.getElementById('backdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeOverlays() {
+      document.getElementById('backdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.querySelectorAll('.curr-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCurrency = btn.dataset.currency;
+        updateCurrencyUI();
+      });
+    });
+
+    document.getElementById('openCartBtn').onclick = openCart;
+    document.getElementById('closeCartBtn').onclick = closeOverlays;
+    document.getElementById('closeModalBtn').onclick = closeOverlays;
+    document.getElementById('backdrop').onclick = closeOverlays;
+
+    document.getElementById('modalAddBtn').onclick = () => {
+      if (!selectedProduct) return;
+      const sole = selectedProduct.category === 'boots' ? selectedSole : null;
+      addToCart(selectedProduct, selectedSize, sole);
+      closeOverlays();
+      openCart();
+    };
+
+    document.getElementById('checkoutBtn').onclick = () => {
+      if (!cart.length) return showToast('Your bag is empty');
+      cart = [];
+      renderCart();
+      closeOverlays();
+      showToast('Demo order placed! Visca el Barça!');
+    };
+
+    updateCurrencyUI();
+  </script>
+</body>
+</html>
